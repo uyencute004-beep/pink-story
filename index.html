@@ -177,6 +177,38 @@ input[type=checkbox]{width:auto;margin:0 8px 0 0}.chk{display:flex;align-items:c
 .pop input[type=range]{width:100%;margin:6px 0 10px;padding:0;accent-color:var(--ac)}.pop .presets{display:flex;gap:6px;flex-wrap:wrap}.pop select{width:100%;margin-bottom:10px}
 .chl{max-height:560px;overflow:auto}.crow{display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px dashed var(--line);cursor:pointer}.crow:hover{background:var(--hero)}
 .crow.on{background:var(--hero);border-left:4px solid var(--ac);color:var(--ac-d);font-weight:700}.cn{width:30px;color:var(--mu)}.ct{flex:1}.ic{background:none;color:var(--mu);padding:6px 10px}.ic:hover{background:var(--card)}
+/* ---- giao diện trang truyện kiểu audio ---- */
+.rhead nav{flex-direction:row}
+.dinfo{position:relative}.dinfo h1{padding-right:230px}
+.rate{position:absolute;top:0;right:0;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;text-align:center;box-shadow:0 4px 14px rgba(181,80,109,.08)}
+.rate .st{display:flex;gap:2px}.rate .st button{background:none;padding:2px;color:#d7c2ca;border-radius:6px}.rate .st button:hover{background:none}
+.rate .st button.on{color:#f5b301}.rate .st svg{width:30px;height:30px;display:block}
+.rate small{display:block;color:var(--mu);font-size:12px;margin-top:4px}
+.stats{border-top:1px dashed var(--line);border-bottom:0;margin-top:18px;padding-top:22px}
+.stats span{display:inline-flex;gap:6px;align-items:center}
+.dinfo .fold{--fb:var(--card)}.dinfo .fold p:first-child{font-size:20px;color:var(--tx)}
+.dinfo .link{float:none;color:var(--ac);font-weight:700;padding:8px 0;font-size:15px}
+.big:not(.ghost){background:linear-gradient(90deg,#f2a9c1,#e07f9d);color:#fff}.big:not(.ghost):hover{filter:brightness(.95)}
+.big.ghost{background:var(--card);color:var(--tx);border:1.5px solid var(--line);box-shadow:none}
+.pl{position:relative;padding:28px 32px}.pt{padding:0 150px;margin:6px 0 20px}
+.srv{position:absolute;top:18px;right:20px;display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;font-weight:700}
+.srv svg{width:18px;height:18px;flex:none}.srv select{border:0;margin:0;padding:6px 4px;width:auto;max-width:170px;font-weight:700;background:transparent;cursor:pointer}
+.seek{-webkit-appearance:none;appearance:none;height:8px;border-radius:9px;background:linear-gradient(90deg,var(--ac) var(--p,0%),var(--hero) var(--p,0%));outline:none}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 1px 4px #0003}
+.seek::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ac);border:3px solid #fff}
+.sk{font-weight:700;display:inline-flex;align-items:center}.sk svg{width:26px;height:26px}
+.pbtn{width:72px;height:72px;display:grid;place-items:center;background:linear-gradient(135deg,#f2a9c1,#e07f9d)}.pbtn svg{width:30px;height:30px}
+.sq{display:inline-grid;place-items:center;height:46px;min-width:50px}.sq svg{width:22px;height:22px}.sq.on{color:var(--ac);border-color:var(--ac)}
+.sq{position:relative}.sq small{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);margin:0;color:var(--ac);font-weight:700;white-space:nowrap}
+.ic svg{width:20px;height:20px;display:block}
+.crow{padding:20px 24px;font-size:16px}.crow.on{color:var(--ac)}
+.chip{background:var(--card);color:var(--tx);border:1.5px solid var(--line);padding:9px 20px;font-size:15px;font-weight:600;margin:6px 8px 0 0}.chip:hover{border-color:var(--ac);color:var(--ac-d)}
+.card .rib,.dcover .rib{top:12px;left:auto;right:12px;border-radius:8px;padding:5px 12px;font-size:13px}
+.ov{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:26px 12px 10px;background:linear-gradient(transparent,#0009);color:#fff;font-weight:800;font-size:14px}
+.ov b{color:#ffd24a}.card h4{font-size:16px;font-weight:600;margin-top:12px}
+.resume{font-size:13px;color:var(--mu);margin-top:10px}
+.dinfo .meta{padding-right:230px}.sk{white-space:nowrap}
+@media(max-width:860px){.dinfo .meta{padding-right:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cc{gap:2px}.sk{padding:8px 6px}.pbtn{width:62px;height:62px}.ri{flex-wrap:wrap}.dinfo h1{padding-right:0}.rate{position:static;display:inline-block;margin-bottom:12px}.pt{padding:0;margin-top:44px}.srv{left:50%;right:auto;transform:translateX(-50%)}}
 @media(max-width:860px){.ctl{grid-template-columns:1fr}.cc{justify-content:center}.ri{justify-content:center}.mono{text-align:center}.dcover{width:150px}.dhero{padding:20px}.pop{right:auto;left:50%;transform:translateX(-50%)}.rhead nav{display:none}.hc.o-1,.hc.o1{display:none}.hc.o0{width:96%}.rhead,.rmain{padding-left:14px;padding-right:14px}.dhead .im{width:140px}.foot{margin:0 0 0 auto;flex-direction:row;align-items:center}.foot .mu,.foot .bar{display:none}
  .shell{grid-template-columns:1fr}
  aside{position:static;height:auto;flex-direction:row;align-items:center;padding:12px;overflow-x:auto}
@@ -195,7 +227,7 @@ input[type=checkbox]{width:auto;margin:0 8px 0 0}.chk{display:flex;align-items:c
     <nav><a data-n="hot" onclick="rNav('hot')" data-l="🔥 Truyện hot|🔥 Hot"></a><a data-n="lib" onclick="rNav('lib')" data-l="📚 Kho truyện|📚 Library"></a></nav>
     <span class="grow"></span>
     <input id="rSearch" data-lp="Tìm truyện...|Search stories..." /><button class="icon" id="rSearchBtn" title="Search">🔍</button><button class="icon" id="rTheme" title="Theme">🌙</button>
-    <div class="lang" data-lang></div><button id="toStudio" data-l="✍️ Đăng nhập tác giả|✍️ Author login"></button></header>
+    <div class="lang" data-lang></div><button id="toStudio"></button></header>
   <main class="rmain" id="rMain"></main>
 </div>
 <div id="authView">
@@ -204,6 +236,8 @@ input[type=checkbox]{width:auto;margin:0 8px 0 0}.chk{display:flex;align-items:c
     <h1>🌸 Pink Story</h1>
     <p class="mu" style="text-align:center;margin:0 0 20px" data-i18n="tagline"></p>
     <form id="authForm">
+      <div id="nameWrap" class="hidden"><label for="authName" data-l="Tên hiển thị (bút danh)|Display name (pen name)"></label>
+      <input id="authName" maxlength="40" autocomplete="nickname" data-lp="VD: Ngô Tiểu Tiểu|e.g. Jane Writer" /></div>
       <label for="authUser" data-i18n="username"></label>
       <input type="email" id="authUser" required autocomplete="email" />
       <label for="authPass" data-i18n="password"></label>
@@ -233,7 +267,7 @@ input[type=checkbox]{width:auto;margin:0 8px 0 0}.chk{display:flex;align-items:c
     <div class="top">
       <input class="search" id="searchInput" data-ph="search" />
       <div class="lang" data-lang></div>
-      <div class="user"><span class="avatar" id="avatar"></span><strong id="userName"></strong><button class="ghost sm" id="renameBtn" data-l="✏️ Đổi tên|✏️ Rename"></button><button class="ghost sm" id="logoutBtn" data-i18n="logout"></button></div>
+      <div class="user"><span class="avatar" id="avatar" style="cursor:pointer" onclick="$('renameBtn').click()"></span><strong id="userName" style="cursor:pointer" onclick="$('renameBtn').click()"></strong><button class="ghost sm" id="renameBtn" data-l="✏️ Đổi tên|✏️ Rename"></button><button class="ghost sm" id="logoutBtn" data-i18n="logout"></button></div>
     </div>
     <div class="page">
 
@@ -389,7 +423,7 @@ vi:{tagline:'Nơi lưu giữ những câu chuyện của bạn',username:'Email'
  confirmPurge:'Xoá vĩnh viễn? Không thể khôi phục lại!',confirmEmpty:'Xoá vĩnh viễn TẤT CẢ mục trong thùng rác? Không thể khôi phục!',purged:'Đã xoá vĩnh viễn',
  editStory:'Chỉnh sửa truyện',basics:'Thông tin cơ bản',tagline:'Câu giới thiệu ngắn',taglinePh:'Một câu hook thật ngắn...',tags:'Thẻ (cách nhau bằng dấu phẩy)',tagsPh:'Mafia, Nhà giàu, Lạnh lùng',cover:'Ảnh bìa (tuỳ chọn)',
  characters:'Nhân vật',mainChar:'Nhân vật chính',avatar:'Ảnh đại diện',npcs:'NPC',npcName:'Tên NPC',npcDesc:'Mô tả ngắn',addNpc:'+ Thêm NPC',texts:'Nội dung',pubInfo:'Thông tin công khai',pubInfoPh:'Giới thiệu nhân vật, bối cảnh...',paraHint:'Mỗi đoạn cách nhau một dòng. Bọc chữ bằng *dấu sao* để in nghiêng.',opening:'Mở đầu câu chuyện',openingPh:'Cảnh mở đầu...',
- save:'Lưu truyện',cancel:'Huỷ',tabInfo:'Câu chuyện',tabParts:'Chương',storyInfo:'Thông tin câu chuyện',more:'Xem thêm ⌄',less:'Thu gọn ⌃',open:'Mở',edit:'Sửa',writeChapter:'+ Viết chương mới',emptyInfo:'Chưa có thông tin chi tiết. Bấm "Sửa" để thêm nhân vật, mở đầu và thông tin công khai.',
+ save:'Lưu truyện',cancel:'Huỷ',tabInfo:'Câu chuyện',tabParts:'Chương',storyInfo:'Thông tin câu chuyện',more:'Xem thêm nội dung ▼',less:'Thu gọn ▲',open:'Mở',edit:'Sửa',writeChapter:'+ Viết chương mới',emptyInfo:'Chưa có thông tin chi tiết. Bấm "Sửa" để thêm nhân vật, mở đầu và thông tin công khai.',
  export:'💾 Sao lưu (tải file)',import:'📂 Nhập file sao lưu',storage:'Dung lượng',exported:'Đã tải file sao lưu',imported:'Đã nhập dữ liệu',confirmImport:n=>`Nhập ${n} truyện từ file? Truyện trùng sẽ được ghi đè.`,badFile:'File không hợp lệ.',
  read:'Đọc truyện',back2:'← Quay lại',sortNum:'Xếp theo số chương',editPart:'Sửa chương',saveEdit:'Lưu thay đổi',removeImg:'Xoá ảnh',noPages:'Chưa có nội dung để đọc.',prev:'← Trước',next:'Sau →',
  google:'Đăng nhập bằng Google',forgot:'Quên mật khẩu?',resetSent:'Đã gửi email đặt lại mật khẩu. Hãy kiểm tra hộp thư.',badEmail:'Email không hợp lệ.',loadFail:'Không tải được dữ liệu từ máy chủ. Kiểm tra mạng và cấu hình Supabase (bảng docs, quyền RLS).',
@@ -411,7 +445,7 @@ en:{tagline:'A cozy place for your stories',username:'Email',password:'Password 
  confirmPurge:'Delete permanently? This cannot be undone!',confirmEmpty:'Permanently delete EVERYTHING in the trash? This cannot be undone!',purged:'Deleted permanently',
  editStory:'Edit story',basics:'Basics',tagline:'Short tagline',taglinePh:'One short hook line...',tags:'Tags (comma separated)',tagsPh:'Mafia, Rich, Cold',cover:'Cover image (optional)',
  characters:'Characters',mainChar:'Main character',avatar:'Avatar',npcs:'NPCs',npcName:'NPC name',npcDesc:'Short description',addNpc:'+ Add NPC',texts:'Content',pubInfo:'Public info',pubInfoPh:'Character intro, setting...',paraHint:'Separate paragraphs with a new line. Wrap text in *asterisks* for italics.',opening:'Story opening',openingPh:'Opening scene...',
- save:'Save story',cancel:'Cancel',tabInfo:'Story',tabParts:'Chapters',storyInfo:'Story info',more:'Show more ⌄',less:'Show less ⌃',open:'Open',edit:'Edit',writeChapter:'+ Write new chapter',emptyInfo:'No details yet. Press "Edit" to add characters, an opening and public info.',
+ save:'Save story',cancel:'Cancel',tabInfo:'Story',tabParts:'Chapters',storyInfo:'Story info',more:'Show more ▼',less:'Show less ▲',open:'Open',edit:'Edit',writeChapter:'+ Write new chapter',emptyInfo:'No details yet. Press "Edit" to add characters, an opening and public info.',
  export:'💾 Backup (download)',import:'📂 Import backup file',storage:'Storage',exported:'Backup downloaded',imported:'Data imported',confirmImport:n=>`Import ${n} stories from file? Stories with the same ID will be overwritten.`,badFile:'Invalid file.',
  read:'Read story',back2:'← Back',sortNum:'Sort by number',editPart:'Edit chapter',saveEdit:'Save changes',removeImg:'Remove image',noPages:'Nothing to read yet.',prev:'← Prev',next:'Next →',
  google:'Sign in with Google',forgot:'Forgot password?',resetSent:'Password reset email sent. Check your inbox.',badEmail:'Invalid email.',loadFail:'Could not load data from the server. Check your connection and Supabase setup (docs table, RLS policy).',
@@ -432,7 +466,7 @@ function applyI18n(){
   document.querySelectorAll('[data-lang]').forEach(box=>{
     box.innerHTML=['vi','en'].map(l=>`<button class="${l===lang?'on':''}" data-set="${l}">${l==='vi'?'Tiếng Việt':'English'}</button>`).join('');
   });
-  setAuthMode(authMode); if(!$('shell').classList.contains('hidden')) render();if(mode==='reader'&&R.stories)renderReader();
+  setAuthMode(authMode);updTop(); if(!$('shell').classList.contains('hidden')) render();if(mode==='reader'&&R.stories)renderReader();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(b){lang=b.dataset.set;save(LS.lang,lang);applyI18n()}});
 
@@ -440,7 +474,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(
 const sessionUser=()=>cloudUser?{id:cloudUser.id,username:cloudUser.user_metadata?.full_name||cloudUser.email.split('@')[0]}:null;
 function setAuthMode(m){authMode=m;const l=m==='login';
   $('authSubmit').textContent=l?t('login'):t('register');$('authToggleText').textContent=l?t('noAcc'):t('hasAcc');
-  $('authToggle').textContent=l?t('signUpNow'):t('login');$('authError').textContent=configured?'':t(window.supabase?'noConfig':'noLib')}
+  $('authToggle').textContent=l?t('signUpNow'):t('login');$('nameWrap').classList.toggle('hidden',l);$('authError').textContent=configured?'':t(window.supabase?'noConfig':'noLib')}
 $('authToggle').onclick=e=>{e.preventDefault();setAuthMode(authMode==='login'?'register':'login')};
 function authMsg(e){const m=e.message||String(e);
   if(/invalid login/i.test(m))return t('wrong');if(/already registered/i.test(m))return t('exists');if(/at least/i.test(m))return t('authReq');
@@ -449,7 +483,9 @@ const failWith=(msg,ok)=>{$('authError').style.color=ok?'var(--head)':'';$('auth
 $('authForm').onsubmit=async e=>{
   e.preventDefault();const em=$('authUser').value.trim(),p=$('authPass').value;failWith('');
   if(!configured)return failWith(t('noConfig'));if(!em||p.length<6)return failWith(t('authReq'));
-  const r=authMode==='register'?await sb.auth.signUp({email:em,password:p}):await sb.auth.signInWithPassword({email:em,password:p});
+  const nm=$('authName').value.trim();
+  if(authMode==='register'&&nm&&(nm.length<2||nm.length>40))return failWith(L('Tên hiển thị phải từ 2 đến 40 ký tự.','Display name must be 2–40 characters.'));
+  const r=authMode==='register'?await sb.auth.signUp({email:em,password:p,options:{data:nm?{full_name:nm}:{}}}):await sb.auth.signInWithPassword({email:em,password:p});
   if(r.error)return failWith(authMsg(r.error));
   if(authMode==='register'&&!r.data.session)failWith(t('confirmEmail'),true);
 };
@@ -457,8 +493,9 @@ $('googleBtn').onclick=async()=>{if(!configured)return failWith(t('noConfig'));
   const r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(r.error)failWith(authMsg(r.error))};
 $('forgot').onclick=async e=>{e.preventDefault();const em=$('authUser').value.trim();if(!configured)return failWith(t('noConfig'));if(!em)return failWith(t('badEmail'));
   const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});failWith(r.error?authMsg(r.error):t('resetSent'),!r.error)};
+function updTop(){const u=sessionUser(),b=$('toStudio');if(b)b.textContent=u?'✍️ '+u.username:L('✍️ Đăng nhập tác giả','✍️ Author login')}
 function enter(){
-  const u=sessionUser();$('reader').classList.toggle('hidden',mode!=='reader');
+  const u=sessionUser();updTop();$('reader').classList.toggle('hidden',mode!=='reader');
   if(mode==='reader'){$('shell').classList.add('hidden');$('authView').classList.add('hidden');renderReader();loadPub().then(renderReader);return}
   if(!u){$('shell').classList.add('hidden');$('authView').classList.remove('hidden');return}
   $('authForm').reset();$('authView').classList.add('hidden');$('shell').classList.remove('hidden');go('home')}
@@ -744,11 +781,13 @@ async function loadPub(){
   if(!sb){R.stories=[];return}
   const {data,error}=await sb.from('public_docs').select('key,data,updated_at').like('key','s:%').order('updated_at',{ascending:false}).limit(200);
   R.err=error?error.message:'';R.stories=(data||[]).map(r=>({...r.data,updated:Date.parse(r.updated_at)}));
+  await loadStats().catch(()=>{R.statsOk=false});
 }
 async function loadChs(id){const {data}=await sb.from('public_docs').select('data').like('key','p:%').filter('data->>storyId','eq',id);R.chs=(data||[]).map(r=>r.data).sort((a,b)=>a.order-b.order)}
 const rGo=()=>{ttsStop();window.scrollTo({top:0})};
 function rHome(){R.view='home';R.q='';R.genre='';R.status='';$('rSearch').value='';renderReader();rGo()}
-function rOpen(id){R.id=id;R.idx=0;R.view='story';R.chs=[];renderReader();rGo();loadChs(id).then(renderReader)}
+function rOpen(id){R.id=id;R.idx=0;R.view='story';R.chs=[];renderReader();rGo();
+  loadChs(id).then(()=>{const bm=BM[id];if(bm&&R.id===id&&R.view==='story'&&!tts.on){R.idx=bm.idx;R.resume=bm.pos}renderReader()})}
 function rReadAt(i){R.idx=i;R.view='read';renderReader();rGo()}
 $('rSearch').oninput=e=>{R.q=e.target.value.trim().toLowerCase();R.view=R.q?'lib':'home';renderReader()};
 $('rSearchBtn').onclick=()=>{const i=$('rSearch');i.classList.toggle('show');if(i.classList.contains('show'))i.focus();else{i.value='';R.q='';renderReader()}};
@@ -758,7 +797,7 @@ $('rTheme').onclick=()=>{const d=$('reader').classList.toggle('dk');localStorage
 function rNav(v){R.view=v;R.q='';R.genre='';R.status='';R.fav=false;$('rSearch').value='';renderReader();rGo()}
 const foldFix=()=>document.querySelectorAll('.fold').forEach(f=>{if(f.querySelector('.fold-in').scrollHeight<=245)f.classList.add('open','short')});
 const rsBar=()=>`<div class="acts"><button class="ghost sm" onclick="setRs('size',rs.size-2)">A−</button><button class="ghost sm" onclick="setRs('size',rs.size+2)">A+</button><button class="ghost sm" onclick="setRs('serif',!rs.serif)">${rs.serif?'Aa':'𝐀𝐚'}</button>${['light','sepia','dark'].map((k,i)=>`<button class="${rs.theme===k?'':'ghost'} sm" onclick="setRs('theme','${k}')">${['☀️','📜','🌙'][i]}</button>`).join('')}</div>`;
-const card=s=>{const full=s.progress==='full';return `<div class="card" onclick="rOpen('${s.id}')"><div class="im" style="${s.cover?`background-image:url('${s.cover}')`:''}">${s.cover?'':'📖'}<span class="rib ${full?'full':''}">${full?'Full':L('Đang ra','Ongoing')}</span></div><h4>${esc(s.title)}</h4><div class="mu" style="font-size:12px">${L(s.count+' chương',s.count+' ch.')}</div></div>`};
+const card=s=>{const full=s.progress==='full';return `<div class="card" onclick="rOpen('${s.id}')"><div class="im" style="${s.cover?`background-image:url('${s.cover}')`:''}">${s.cover?'':'📖'}<span class="rib ${full?'full':''}">${full?'FULL':L('Đang ra','Ongoing')}</span>${R.statsOk?`<div class="ov"><span><b>★</b> ${avgOf(s.id).toFixed(1)}</span><span>🎧 ${nf(stOf(s.id).listens)}</span></div>`:''}</div><h4>${esc(s.title)}</h4><div class="mu" style="font-size:12px">${L(s.count+' chương',s.count+' ch.')}</div></div>`};
 function heroHTML(list){
   const n=list.length,i=R.b%n,at=o=>list[(i+o+n)%n];
   const slot=(o,st)=>`<div class="hc o${o}" onclick="${o===0?`rOpen('${st.id}')`:`R.b+=${o};renderReader()`}" style="${st.cover?`background-image:linear-gradient(#0000 45%,#2b0f1acc),url('${st.cover}')`:''}">${o===0?`<div class="hct"><span class="tag" style="background:#ffffff26;color:#fff">${st.progress==='full'?'Full':L('Đang cập nhật','Ongoing')}</span><h2>${esc(st.title)}</h2><p>${esc(st.tagline||'')}</p></div>`:''}</div>`;
@@ -782,7 +821,20 @@ function renderReader(){
   m.innerHTML=`<div id="heroBox">${heroHTML(hl)}</div>${hotAll?`<h2>🔥 ${L('Truyện hot','Hot stories')}</h2>${pills}${grid(flt(all.filter(s=>s.hot)))}`:''}<h2>🆕 ${L('Mới cập nhật','Latest updates')}</h2>${hotAll?'':pills}${grid(flt(all))}`;
   if(hl.length>1)R.timer=setInterval(()=>{const b=$('heroBox');if(!b||R.view!=='home'||$('reader').classList.contains('hidden'))return;R.b++;b.innerHTML=heroHTML(hl)},6000);
 }
-let FAV=load('pinkstory_fav',[]);
+let FAV=load('pinkstory_fav',[]),MYRATE=load('pinkstory_rate',{}),BM=load('pinkstory_bm',{});const bumped=new Set();
+/* ---- lượt nghe & đánh giá (bảng story_stats, tuỳ chọn — chưa tạo bảng thì tự ẩn) ---- */
+R.stats={};R.statsOk=false;
+async function loadStats(){if(!sb)return;const {data,error}=await sb.from('story_stats').select('story_id,listens,rating_sum,rating_n').limit(5000);
+  if(error){R.statsOk=false;return}R.statsOk=true;R.stats={};(data||[]).forEach(r=>R.stats[r.story_id]=r)}
+const stOf=id=>R.stats[id]||(R.stats[id]={story_id:id,listens:0,rating_sum:0,rating_n:0});
+const avgOf=id=>{const s=stOf(id);return s.rating_n?s.rating_sum/s.rating_n:0};
+const nf=n=>Number(n||0).toLocaleString(lang==='vi'?'vi-VN':'en-US');
+function rRate(id,n){const old=MYRATE[id]||0;if(old===n)return;MYRATE[id]=n;save('pinkstory_rate',MYRATE);
+  if(R.statsOk){const s=stOf(id);s.rating_sum+=n-old;if(!old)s.rating_n++;sb.rpc('rate_story',{sid:id,old_stars:old,stars:n}).then(()=>{},()=>{})}
+  renderReader();toast(L(`Bạn đã chấm ${n} sao ⭐`,`You rated it ${n} stars ⭐`))}
+function bumpListen(id){if(!sb||!R.statsOk||bumped.has(id))return;bumped.add(id);stOf(id).listens++;sb.rpc('bump_listen',{sid:id}).then(()=>{},()=>{})}
+function ttsMark(){if(mode!=='reader'||!R.id)return;const pos=Math.round(ttsPos());BM[R.id]={idx:R.idx,pos,t:Date.now()};save('pinkstory_bm',BM);
+  document.querySelectorAll('.sq.mk').forEach(b=>b.classList.add('on'));toast(L('🚩 Đã đánh dấu: ','🚩 Bookmarked: ')+esc(ttsTitle)+' · '+fmtT(pos/(cps()*spd())))}
 const rPages=s=>[...(s.opening?[{title:L('Mở đầu','Opening'),content:s.opening}]:[]),...R.chs.map(c=>({title:(c.num?`${L('Chương','Chapter')} ${c.num} — `:'')+c.title,content:c.content,image:c.image}))];
 function rStep(d,play){ttsStop(false);R.idx=Math.max(0,R.idx+d);renderReader();if(R.view==='read')window.scrollTo({top:0});if(play)setTimeout(ttsToggle,300)}
 function rFav(id){FAV=FAV.includes(id)?FAV.filter(x=>x!==id):[...FAV,id];save('pinkstory_fav',FAV);renderReader()}
@@ -794,19 +846,24 @@ function rStory(m){
   const s=R.stories.find(x=>x.id===R.id);if(!s)return rHome();
   const pg=rPages(s);R.idx=Math.max(0,Math.min(R.idx,Math.max(0,pg.length-1)));
   ttsPrep(pg[R.idx],R.idx<pg.length-1?(pl=true)=>rStep(1,pl):null,s.audio!==false,R.idx>0?(pl=true)=>rStep(-1,pl):null);
+  if(R.resume!=null){if(!tts.on&&tts.total)tts.rest=Math.max(0,Math.min(R.resume,tts.total-1));R.resume=null}
+  const resuming=!tts.on&&tts.rest>0&&BM[s.id]&&BM[s.id].idx===R.idx;
+  const my=MYRATE[s.id]||0,av=avgOf(s.id),rn=stOf(s.id).rating_n,lit=my||Math.round(av);
+  const rateBox=`<div class="rate"><div class="st">${[1,2,3,4,5].map(n=>`<button class="${n<=lit?'on':''}" title="${n} ${L('sao','stars')}" aria-label="${n} ${L('sao','stars')}" onclick="rRate('${s.id}',${n})">${IC.star}</button>`).join('')}</div><small>${R.statsOk&&rn?`${av.toFixed(1)}/5 · ${nf(rn)} ${L('đánh giá','ratings')}`:my?L('Đánh giá của bạn','Your rating'):L('Chấm điểm truyện','Rate this story')}</small></div>`;
   const tg=s.tags||[],full=s.progress==='full',fav=FAV.includes(s.id),au=s.audio!==false,date=new Date(s.updated||Date.now()).toLocaleDateString(lang==='vi'?'vi-VN':'en-US');
   const same=R.stories.filter(x=>x.id!==s.id&&(x.tags||[]).some(g=>tg.includes(g))).slice(0,6);
   const grp=CATS.map(([k,vn,en])=>{const l=(s.chars||[]).filter(c=>c.cat===k);return l.length?`<div class="panel"><h2>${L(vn,en)}</h2>${l.map(c=>`<div class="row" style="display:block"><div class="rw">${avatar(c.avatar)}<div><h3>${esc(c.name)}</h3><p class="mu">${esc([c.nick,c.role,c.age].filter(Boolean).join(' · '))}</p></div></div>${fold('rfc'+c.id,[c.appearance,c.personality,c.bio].map(x=>rich(x||'')).join(''))}</div>`).join('')}</div>`:''}).join('');
   m.innerHTML=`<div class="crumb"><a onclick="rHome()">${L('Trang chủ','Home')}</a> / ${tg[0]?`<a onclick="rTag(this.dataset.g)" data-g="${esc(tg[0])}">${esc(tg[0])}</a> / `:''}${esc(s.title)}</div>
    <div class="panel dhero"><div class="dcover" style="${s.cover?`background-image:url('${s.cover}')`:''}">${s.cover?'':'📖'}${full?'<span class="rib full">FULL</span>':''}</div>
-   <div class="dinfo"><h1>${esc(s.title)}</h1><div class="meta"><span>✍️ ${L('Tác giả','Author')}: <b class="pk">${esc(s.author||'')}</b></span>${tg.length?`<span>📁 ${L('Thể loại','Genres')}: ${tg.map(g=>`<a data-g="${esc(g)}" onclick="rTag(this.dataset.g)">${esc(g)}</a>`).join(', ')}</span>`:''}</div>
-   <div class="stats"><span>📖 ${s.count} ${L('chương','chapters')}</span><span>📅 ${date}</span><span>${full?'✅ Full':L('⏳ Đang cập nhật','⏳ Ongoing')}</span></div>
+   <div class="dinfo">${rateBox}<h1>${esc(s.title)}</h1><div class="meta"><span>✍️ ${L('Tác giả','Author')}: <b class="pk">${esc(s.author||'')}</b></span>${tg.length?`<span>📁 ${L('Thể loại','Genres')}: ${tg.map(g=>`<a data-g="${esc(g)}" onclick="rTag(this.dataset.g)">${esc(g)}</a>`).join(', ')}</span>`:''}</div>
+   <div class="stats">${R.statsOk?`<span>🎧 ${nf(stOf(s.id).listens)} ${L('Lượt nghe','listens')}</span>`:''}<span>📖 ${s.count} ${L('chương','chapters')}</span><span>📅 ${date}</span><span>${full?'✅ Full':L('⏳ Đang cập nhật','⏳ Ongoing')}</span></div>
    ${s.tagline?`<p style="font-size:18px;font-weight:600;margin:0 0 8px">${esc(s.tagline)}</p>`:''}
    ${s.info?`<div class="lbl2">${L('NỘI DUNG TRUYỆN:','SYNOPSIS:')}</div>${fold('rfi',s.info)}`:''}
-   <div class="acts" style="margin-top:18px">${au?`<button class="big" onclick="rListen()">▶ ${L('NGHE NGAY','LISTEN NOW')}</button>`:''}<button class="${au?'ghost ':''}big" onclick="rReadAt(R.idx)">📖 ${L('ĐỌC NGAY','READ NOW')}</button><button class="ghost big" onclick="rFav('${s.id}')">${fav?'❤️':'🤍'} ${L('YÊU THÍCH','FAVORITE')}</button></div></div></div>
+   <div class="acts" style="margin-top:18px">${au?`<button class="big" onclick="rListen()">▶ ${resuming?L('NGHE TIẾP','RESUME'):L('NGHE NGAY','LISTEN NOW')}</button>`:''}<button class="ghost big" onclick="rFav('${s.id}')">${fav?'❤️':'🤍'} ${L('YÊU THÍCH','FAVORITE')}</button><button class="${au?'ghost ':''}big" onclick="rReadAt(R.idx)">📖 ${L('ĐỌC CHỮ','READ')}</button></div>
+   ${resuming?`<div class="resume">🚩 ${L('Đang nghe dở','Left off at')}: <b>${esc(pg[R.idx]?.title||'')}</b> · ${fmtT(tts.rest/(cps()*spd()))}</div>`:''}</div></div>
    ${playerHTML()}
    <div class="panel" style="padding:0"><div class="trash-bar" style="padding:18px 24px;margin:0;border-bottom:1px solid var(--line)"><h2 style="margin:0">${L('Danh sách chương','Chapters')}</h2><span class="tag">${pg.length} ${L('chương','chapters')}</span></div>
-   <div class="chl">${pg.length?pg.map((c,i)=>`<div class="crow ${i===R.idx?'on':''}" onclick="${au?`rPick(${i})`:`rReadAt(${i})`}"><span class="cn">${i+1}</span><span class="ct">${esc(c.title)}</span><span><button class="ic" title="${L('Đọc chữ','Read')}" onclick="event.stopPropagation();rReadAt(${i})">📖</button><button class="ic" title="${L('Tải nội dung (.txt)','Download text')}" onclick="event.stopPropagation();rDl(${i})">⬇</button></span></div>`).join(''):`<p class="mu" style="padding:20px">${L('Chưa có chương.','No chapters yet.')}</p>`}</div></div>
+   <div class="chl">${pg.length?pg.map((c,i)=>`<div class="crow ${i===R.idx?'on':''}" onclick="${au?`rPick(${i})`:`rReadAt(${i})`}"><span class="cn">${i+1}</span><span class="ct">${esc(c.title)}</span><span><button class="ic" title="${L('Đọc chữ','Read')}" onclick="event.stopPropagation();rReadAt(${i})">${IC.book}</button><button class="ic" title="${L('Tải nội dung (.txt)','Download text')}" onclick="event.stopPropagation();rDl(${i})">${IC.dl}</button></span></div>`).join(''):`<p class="mu" style="padding:20px">${L('Chưa có chương.','No chapters yet.')}</p>`}</div></div>
    ${tg.length?`<div class="panel"><div class="lbl2">🏷 ${L('Từ khóa (Tags):','Tags:')}</div>${tg.map(g=>`<span class="tag chip" data-g="${esc(g)}" onclick="rTag(this.dataset.g)">#${esc(g)}</span>`).join('')}</div>`:''}
    ${grp}${same.length?`<h2 style="border-left:5px solid var(--ac);padding-left:12px">${L('Truyện cùng thể loại','Similar stories')}</h2><div class="grid">${same.map(card).join('')}</div>`:''}`;
   foldFix();
@@ -826,14 +883,23 @@ $('renameBtn').onclick=async()=>{
   const n=prompt(L('Tên hiển thị mới (2–40 ký tự):','New display name (2–40 characters):'),authorName());if(n===null)return;
   const name=n.trim();if(name.length<2||name.length>40)return alert(L('Tên phải từ 2 đến 40 ký tự.','Name must be 2–40 characters.'));
   const r=await sb.auth.updateUser({data:{full_name:name}});if(r.error)return alert(r.error.message);
-  cloudUser=r.data.user;render();toast(L('Đã đổi tên hiển thị','Display name updated'));
+  cloudUser=r.data.user;render();updTop();toast(L('Đã đổi tên hiển thị','Display name updated'));
   syncQ=syncQ.then(()=>syncPub(pubSnapshot(load(KEY,[])))).catch(()=>{});
 };
 
 /* ---------- nghe truyện bằng giọng AI: tua ±30s, thanh tiến trình, tốc độ 0.5x–2x, hẹn giờ ---------- */
 const TTS=Object.assign({rate:1,voice:'',auto:true,cps:14.5},load('pinkstory_tts',{})),
   tts={on:false,paused:false,q:[],off:[0],total:0,i:0,skip:0,gen:0,start:0,pausedAt:0,bchar:null,cur:'',base:0,rest:0,text:'',next:null,prev:null,sleepAt:0,sleepEnd:false,dirty:false,drag:false};
-let ttsText='',ttsShow=false,ttsTitle='';
+let ttsText='',ttsShow=false,ttsTitle='',tickN=0;
+const svg=(d,fill)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="${fill?'currentColor':'none'}" stroke="${fill?'none':'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC={star:svg('<path d="M12 2.8l2.8 5.8 6.4.8-4.7 4.4 1.2 6.3L12 17l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/>',1),
+  flag:svg('<path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/>'),clock:svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'),
+  music:svg('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'),dl:svg('<path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/>'),
+  book:svg('<path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>'),
+  key:svg('<circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5L20 3"/><path d="M16 7l3 3"/>'),
+  prev:svg('<path d="M6 5v14"/><path d="M19 5.5L9 12l10 6.5z" fill="currentColor"/>'),next:svg('<path d="M18 5v14"/><path d="M5 5.5L15 12 5 18.5z" fill="currentColor"/>'),
+  play:svg('<path d="M8 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2c.6-.4.6-1.2 0-1.6l-11-7.2C8.9 3.5 8 4 8 4.8z"/>',1),pause:svg('<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',1)};
+function setVoice(v){TTS.voice=v;save('pinkstory_tts',TTS);if(tts.on&&!tts.paused)ttsStart(ttsPos());toast(L('Đã đổi giọng đọc','Voice changed'))}
 const plain=h=>{const d=new DOMParser().parseFromString('<body>'+rich(h),'text/html');d.querySelectorAll('p,div,br,li').forEach(e=>e.append('\n'));return d.body.textContent};
 const cps=()=>Math.max(5,+TTS.cps||14.5),spd=()=>Math.min(2,Math.max(.5,+TTS.rate||1));
 const fmtT=x=>{x=Math.max(0,Math.round(x));return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
@@ -870,6 +936,7 @@ function ttsStart(off){
   ttsStop(false);if(!tts.q.length||!('speechSynthesis' in window))return;
   off=Math.max(0,Math.min(off,tts.total-1));let j=0;while(j<tts.q.length-1&&tts.off[j+1]<=off)j++;
   tts.i=j;tts.skip=Math.min(off-tts.off[j],Math.max(0,tts.q[j].length-1));tts.on=true;ttsUI();setTimeout(ttsSpeak,60);
+  if(mode==='reader'&&R.id)bumpListen(R.id);
 }
 function ttsToggle(){
   if(!('speechSynthesis' in window)||!tts.q.length)return;
@@ -887,11 +954,12 @@ function ttsSleep(min){tts.sleepEnd=min==='end';tts.sleepAt=min>0?Date.now()+min
 function togglePop(id){document.querySelectorAll('.pop').forEach(p=>p.id===id?p.classList.toggle('show'):p.classList.remove('show'))}
 function dlText(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=(name||'truyen').replace(/[\\/:*?"<>|]+/g,'_')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const ttsDownload=()=>ttsText&&dlText(ttsTitle,ttsText);
-function ttsUI(){const b=$('ttsBtn');if(b)b.textContent=tts.on&&!tts.paused?'⏸':'▶'}
+function ttsUI(){const b=$('ttsBtn');if(b){const pl=tts.on&&!tts.paused;b.innerHTML=pl?IC.pause:IC.play;b.title=pl?L('Tạm dừng','Pause'):L('Phát','Play')}}
 function ttsTick(){
   if(tts.sleepAt&&Date.now()>=tts.sleepAt){tts.sleepAt=0;const p=ttsPos();ttsStop(false);tts.rest=p;ttsUI()}
   const sk=$('ttsSeek');if(!sk)return;const pos=ttsPos(),k=cps()*spd();
-  if(!tts.drag)sk.value=tts.total?Math.round(pos/tts.total*1000):0;
+  if(!tts.drag){sk.value=tts.total?Math.round(pos/tts.total*1000):0;sk.style.setProperty('--p',sk.value/10+'%')}
+  if(tts.on&&!tts.paused&&mode==='reader'&&R.id&&++tickN%10===0){BM[R.id]={idx:R.idx,pos:Math.round(pos),t:Date.now()};save('pinkstory_bm',BM)}
   $('ttsTime').textContent=fmtT(pos/k)+' / '+(tts.total?'≈'+fmtT(tts.total/k):'--:--');
   const sl=$('ttsSleep');if(sl)sl.textContent=tts.sleepAt?fmtT((tts.sleepAt-Date.now())/1000):tts.sleepEnd?'●':'';
 }
@@ -902,17 +970,18 @@ function playerHTML(){
   if(!('speechSynthesis' in window))return`<div class="panel mu">${L('Trình duyệt này không hỗ trợ đọc truyện bằng giọng nói.','This browser does not support text-to-speech.')}</div>`;
   const vs=speechSynthesis.getVoices(),vi=vs.filter(v=>/^vi/i.test(v.lang)),rest=vs.filter(v=>!/^vi/i.test(v.lang));
   const opt=v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===TTS.voice?'selected':''}>${esc(v.name)}</option>`;
-  const sp=spd().toFixed(2).replace(/0$/,'')+'x';
-  return `<div class="panel pl" id="plr"><div class="pt">${esc(ttsTitle||L('Chọn chương để nghe','Pick a chapter to listen'))}</div>
-   <input type="range" id="ttsSeek" class="seek" min="0" max="1000" value="0" oninput="tts.drag=true" onchange="tts.drag=false;ttsSeekFrac(this.value/1000)">
+  const sp=spd().toFixed(2).replace(/0$/,'')+'x',pl=tts.on&&!tts.paused,mk=mode==='reader'&&R.id;
+  const srv=`<div class="srv" title="${L('Chọn giọng đọc AI','Choose AI voice')}">${IC.key}<select aria-label="${L('Giọng đọc','Voice')}" onchange="setVoice(this.value)"><option value="">Server 1 · ${L('Tự động','Auto')}</option>${[...vi,...rest].map((v,i)=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===TTS.voice?'selected':''}>Server ${i+2} · ${esc(v.name)}</option>`).join('')}</select></div>`;
+  return `<div class="panel pl" id="plr">${srv}<div class="pt">${esc(ttsTitle||L('Chọn chương để nghe','Pick a chapter to listen'))}</div>
+   <input type="range" id="ttsSeek" class="seek" min="0" max="1000" value="0" aria-label="${L('Tua','Seek')}" oninput="tts.drag=true;this.style.setProperty('--p',this.value/10+'%')" onchange="tts.drag=false;ttsSeekFrac(this.value/1000)">
    <div class="ctl"><span id="ttsTime" class="mono">00:00 / --:--</span>
-   <div class="cc"><button class="sk" onclick="ttsSeek(-30)" title="-30s">« 30s</button><button class="sk" ${tts.prev?'':'disabled'} onclick="ttsNav(-1)" title="${L('Chương trước','Previous')}">⏮</button><button class="pbtn" id="ttsBtn" onclick="ttsToggle()">${tts.on&&!tts.paused?'⏸':'▶'}</button><button class="sk" ${tts.next?'':'disabled'} onclick="ttsNav(1)" title="${L('Chương sau','Next')}">⏭</button><button class="sk" onclick="ttsSeek(30)" title="+30s">30s »</button></div>
+   <div class="cc"><button class="sk" onclick="ttsSeek(-30)" title="${L('Lùi 30 giây','Back 30s')}">« 30s</button><button class="sk" ${tts.prev?'':'disabled'} onclick="ttsNav(-1)" title="${L('Chương trước','Previous')}">${IC.prev}</button><button class="pbtn" id="ttsBtn" onclick="ttsToggle()" title="${pl?L('Tạm dừng','Pause'):L('Phát','Play')}">${pl?IC.pause:IC.play}</button><button class="sk" ${tts.next?'':'disabled'} onclick="ttsNav(1)" title="${L('Chương sau','Next')}">${IC.next}</button><button class="sk" onclick="ttsSeek(30)" title="${L('Tới 30 giây','Forward 30s')}">30s »</button></div>
    <div class="ri">
-    <span class="pw"><button class="sq" onclick="togglePop('pSleep')" title="${L('Hẹn giờ tắt','Sleep timer')}">⏰<small id="ttsSleep"></small></button><div class="pop" id="pSleep">${[[15,'15'],[30,'30'],[45,'45'],[60,'60']].map(([m,l])=>`<button class="opt" onclick="ttsSleep(${m})">${l} ${L('phút','min')}</button>`).join('')}<button class="opt" onclick="ttsSleep('end')">${L('Hết chương này','End of chapter')}</button><button class="opt" onclick="ttsSleep(0)">${L('Tắt hẹn giờ','Off')}</button></div></span>
-    <span class="pw"><button class="sq" onclick="togglePop('pVoice')" title="${L('Giọng đọc','Voice')}">🎵</button><div class="pop" id="pVoice"><label>${L('Giọng đọc','Voice')}</label><select onchange="TTS.voice=this.value;save('pinkstory_tts',TTS);if(tts.on&&!tts.paused)ttsStart(ttsPos())"><option value="">${L('Tự chọn (ưu tiên tiếng Việt)','Auto (prefer Vietnamese)')}</option>${vi.length?`<optgroup label="Tiếng Việt">${vi.map(opt).join('')}</optgroup>`:''}<optgroup label="${L('Khác','Other')}">${rest.map(opt).join('')}</optgroup></select>
-     <label class="chk" style="margin:0"><input type="checkbox" ${TTS.auto?'checked':''} onchange="TTS.auto=this.checked;save('pinkstory_tts',TTS)">${L('Tự sang chương sau','Auto-play next')}</label>${vs.length&&!vi.length?`<p class="mu" style="margin:8px 0 0">${L('Máy chưa có giọng tiếng Việt — hãy cài thêm trong cài đặt giọng nói của thiết bị.','No Vietnamese voice found — install one in your device settings.')}</p>`:''}</div></span>
-    <span class="pw"><button class="sq" onclick="togglePop('pSpeed')" title="${L('Tốc độ','Speed')}"><span class="rlab">${sp}</span></button><div class="pop" id="pSpeed"><label>${L('Tốc độ đọc','Speed')}: <b class="rlab">${sp}</b></label><input type="range" class="rsl" min="0.5" max="2" step="0.05" value="${spd()}" oninput="ttsRate(this.value)"><div class="presets">${[.75,1,1.25,1.5,1.75,2].map(x=>`<button class="sq" onclick="ttsRate(${x})">${x}x</button>`).join('')}</div></div></span>
-    <button class="sq" onclick="ttsDownload()" title="${L('Tải nội dung chương (.txt)','Download chapter text')}">⬇</button></div></div></div>`;
+    ${mk?`<button class="sq mk ${BM[R.id]?'on':''}" onclick="ttsMark()" title="${L('Đánh dấu vị trí đang nghe','Bookmark this spot')}">${IC.flag}</button>`:''}
+    <span class="pw"><button class="sq" onclick="togglePop('pSleep')" title="${L('Hẹn giờ tắt','Sleep timer')}">${IC.clock}<small id="ttsSleep"></small></button><div class="pop" id="pSleep">${[[15,'15'],[30,'30'],[45,'45'],[60,'60']].map(([m,l])=>`<button class="opt" onclick="ttsSleep(${m})">${l} ${L('phút','min')}</button>`).join('')}<button class="opt" onclick="ttsSleep('end')">${L('Hết chương này','End of chapter')}</button><button class="opt" onclick="ttsSleep(0)">${L('Tắt hẹn giờ','Off')}</button></div></span>
+    <span class="pw"><button class="sq" onclick="togglePop('pVoice')" title="${L('Tuỳ chọn nghe','Listening options')}">${IC.music}</button><div class="pop" id="pVoice"><label class="chk" style="margin:0"><input type="checkbox" ${TTS.auto?'checked':''} onchange="TTS.auto=this.checked;save('pinkstory_tts',TTS)">${L('Tự sang chương sau','Auto-play next')}</label><p class="mu" style="margin:8px 0 0;font-size:13px">${L('Đổi giọng đọc ở nút “Server” phía trên.','Change the voice with the “Server” button above.')}</p>${vs.length&&!vi.length?`<p class="mu" style="margin:8px 0 0;font-size:13px">${L('Máy chưa có giọng tiếng Việt — hãy cài thêm trong cài đặt giọng nói của thiết bị.','No Vietnamese voice found — install one in your device settings.')}</p>`:''}</div></span>
+    <span class="pw"><button class="sq" onclick="togglePop('pSpeed')" title="${L('Tốc độ đọc','Speed')}"><span class="rlab">${sp}</span></button><div class="pop" id="pSpeed"><label>${L('Tốc độ đọc','Speed')}: <b class="rlab">${sp}</b></label><input type="range" class="rsl" min="0.5" max="2" step="0.05" value="${spd()}" oninput="ttsRate(this.value)"><div class="presets">${[.5,.75,1,1.25,1.5,1.75,2].map(x=>`<button class="sq" style="height:36px;min-width:52px" onclick="ttsRate(${x})">${x}x</button>`).join('')}</div></div></span>
+    <button class="sq" onclick="ttsDownload()" title="${L('Tải nội dung chương (.txt)','Download chapter text')}">${IC.dl}</button></div></div></div>`;
 }
 if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>{if(!tts.on&&mode==='reader'&&(R.view==='read'||R.view==='story'))renderReader()};addEventListener('beforeunload',()=>speechSynthesis.cancel())}
 
