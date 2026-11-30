@@ -323,7 +323,7 @@ input[type=checkbox]{width:auto;margin:0 8px 0 0}.chk{display:flex;align-items:c
             <label data-l="Tiến độ|Progress"></label><select id="fProg"><option value="ongoing" data-l="Đang cập nhật|Ongoing"></option><option value="full" data-l="Hoàn thành (Full)|Completed (Full)"></option></select>
             <label class="chk"><input type="checkbox" id="fFeat"><span data-l="Hiện ở banner nổi bật|Show in featured banner"></span></label>
             <label class="chk"><input type="checkbox" id="fHot"><span data-l="Đánh dấu truyện hot|Mark as hot"></span></label>
-            <label class="chk"><input type="checkbox" id="fAudio" checked><span data-l="Cho phép độc giả nghe audio (giọng nữ AI tiếng Việt, tự đọc tiếng Anh, tốc độ tới 2x)|Allow listening (female AI voice, auto English, speed up to 2x)"></span></label>
+            <label class="chk"><input type="checkbox" id="fAudio" checked><span data-l="Cho phép độc giả nghe audio (giọng nữ AI tiếng Việt, đọc liền mạch, tốc độ tới 2x)|Allow listening (Vietnamese female AI voice, smooth, speed up to 2x)"></span></label>
           </div>
           <div class="panel"><h2 data-i18n="texts"></h2>
             <label data-i18n="pubInfo"></label><div id="fInfo"></div>
@@ -888,7 +888,7 @@ $('renameBtn').onclick=async()=>{
 };
 
 /* ---------- nghe truyện bằng giọng AI: tua ±30s, thanh tiến trình, tốc độ 0.5x–2x, hẹn giờ ---------- */
-const TTS=Object.assign({rate:1,voice:'',voiceEn:'',multi:true,auto:true,cps:14.5},load('pinkstory_tts',{})),
+const TTS=Object.assign({rate:1,voice:'',voiceEn:'',multi:true,pitch:0,dict:'Luna=Lu na',auto:true,cps:14.5},load('pinkstory_tts',{}),{multi:false}),
   tts={on:false,paused:false,q:[],off:[0],total:0,i:0,skip:0,gen:0,start:0,pausedAt:0,bchar:null,cur:'',base:0,rest:0,text:'',next:null,prev:null,sleepAt:0,sleepEnd:false,dirty:false,drag:false};
 let ttsText='',ttsShow=false,ttsTitle='',tickN=0;
 const svg=(d,fill)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="${fill?'currentColor':'none'}" stroke="${fill?'none':'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -910,7 +910,7 @@ function chunk(txt){const out=[];
     par.replace(/([.!?…;:])\s+/g,'$1\n').split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(s=>{
       while(s.length>200){let k=s.lastIndexOf(',',200);if(k<60)k=s.lastIndexOf(' ',200);if(k<60)k=200;flush();out.push(s.slice(0,k+1));s=s.slice(k+1).trim()}
       if(!s)return;
-      if(cur&&(cur+' '+s).length>170)flush();
+      if(cur&&(cur+' '+s).length>220)flush();
       cur=cur?cur+' '+s:s});
     flush()});
   return out}
@@ -928,6 +928,11 @@ function ttsPos(){
 const VI_RE=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 /* âm tiết tiếng Việt không dấu (hay gặp, dễ nhầm với tiếng Anh) — chỉ coi là tiếng Việt khi đứng cạnh từ tiếng Việt */
 const VX=new Set('anh em ba me cha chi con cho chu cam can cong da di dong gia hai han hoa khi lan linh minh nam hung long huy khoa thanh trang vinh bao an binh dung duy giang hieu hoang khanh lam loan mai nga nhi nhu phuc phuong quan quang quynh son tam thao thu thuy tien trung tu tuan tung van viet vy yen ty vui tin nha ngan sau bay bon tay vai moi ngay vang bac cau nhin ngu ngon xin chao'.split(' '));
+let _dk='',_dm=[];
+function dictMap(){const d=TTS.dict||'';if(d!==_dk){_dk=d;_dm=d.split('\n').map(l=>l.split('=')).filter(a=>a.length>=2&&a[0].trim()&&a[1].trim()).map(a=>[a[0].trim(),a.slice(1).join('=').trim()])}return _dm}
+const inDict=w=>dictMap().some(a=>a[0].toLowerCase()===w.toLowerCase());
+function setPitch(v){TTS.pitch=+v||0;save('pinkstory_tts',TTS);if(tts.on&&!tts.paused)ttsStart(ttsPos());toast(TTS.pitch?L('Tông giọng: ','Pitch: ')+TTS.pitch:L('Tông giọng: tự động','Pitch: auto'))}
+function setDict(v){TTS.dict=v;save('pinkstory_tts',TTS);if(tts.on&&!tts.paused)ttsStart(ttsPos());toast(L('Đã lưu từ điển phát âm','Pronunciation saved'))}
 const hasF=n=>/\b(female|woman)\b|nữ/.test(n),hasM=n=>/\bmale\b/.test(n);
 function viScore(v){const n=(v.name+' '+v.voiceURI).toLowerCase();let s=0;
   if(/hoaimy|hoài my/.test(n))s=100;else if(/linh/.test(n))s=90;else if(/google/.test(n))s=80;else if(/\ban\b/.test(n))s=70;else if(hasF(n))s=60;
@@ -959,7 +964,7 @@ function langSegs(txt){
   toks.forEach(k=>{
     if(/^(TP|VD|v\.v)/.test(k.t)&&/[.:]|^VD/.test(k.t)){k.c='v';return}
     if(!/^\p{L}/u.test(k.t))return;
-    if(VI_RE.test(k.t))k.c='v';
+    if(inDict(k.t)||VI_RE.test(k.t))k.c='v';
     else if(/^[A-Za-z]+(?:['’][A-Za-z]+)*$/.test(k.t))k.c=(k.t.length===1||VX.has(k.t.toLowerCase()))?'x':'e';
     else k.c='v'});
   const W=toks.filter(k=>k.c);
@@ -979,6 +984,7 @@ function langSegs(txt){
 
 /* chuẩn hoá chữ viết để đọc mượt: bỏ emoji/ký hiệu, đọc ngày giờ, số, đơn vị, viết tắt */
 function ttsNorm(t,l){
+  dictMap().forEach(([a,b])=>{t=t.replace(new RegExp('(?<![\\p{L}])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','giu'),b)});
   t=t.replace(/\p{Extended_Pictographic}|[\uFE0F\u200D]/gu,'').replace(/[“”"«»‹›]/g,'').replace(/[*_#~`^|\\<>{}[\]]+/g,' ')
    .replace(/\s*[—–]+\s*|\s-\s/g,', ').replace(/…|\.{2,}/g,', ').replace(/([!?])[!?]+/g,'$1')
    .replace(/\b\d{1,3}(?:\.\d{3})+\b/g,m=>m.replace(/\./g,''));
@@ -996,32 +1002,38 @@ function ttsNorm(t,l){
 
 /* tạo danh sách utterance (mỗi ngôn ngữ một giọng) cho một đoạn văn */
 function ttsUtts(txt,my){
-  const segs=TTS.multi!==false?langSegs(txt):[{lang:'vi',s:0,e:txt.length}];
-  return segs.map(g=>({g,t:ttsNorm(txt.slice(g.s,g.e),g.lang)})).filter(x=>/[\p{L}\p{N}]/u.test(x.t)).map(x=>{
-    const g=x.g,u=new SpeechSynthesisUtterance(x.t),v=pickVoice(g.lang),ratio=(g.e-g.s)/Math.max(1,x.t.length);
-    u.rate=spd();
-    if(v){u.voice=v;u.lang=v.lang}else u.lang=g.lang==='en'?'en-US':'vi-VN';
-    if(g.lang==='vi'&&v&&!TTS.voice&&viScore(v)<50)u.pitch=1.15; /* chưa có giọng nữ: nâng tông để gần giọng nữ hơn */
-    u.onboundary=e=>{if(my===tts.gen&&typeof e.charIndex==='number')tts.bchar=Math.min(txt.length-1,g.s+Math.round(e.charIndex*ratio))};
-    return u})}
+  /* luôn đọc 100% bằng giọng tiếng Việt — không chuyển sang giọng Anh giữa chừng */
+  const t=ttsNorm(txt,'vi');if(!/[\p{L}\p{N}]/u.test(t))return[];
+  const u=new SpeechSynthesisUtterance(t),v=pickVoice('vi'),ratio=txt.length/Math.max(1,t.length);
+  u.rate=spd();u.lang='vi-VN';if(v)u.voice=v;
+  if(TTS.pitch>0)u.pitch=TTS.pitch;else if(v&&!TTS.voice&&viScore(v)<50)u.pitch=1.1;
+  u.onboundary=e=>{if(my===tts.gen&&typeof e.charIndex==='number')tts.bchar=Math.min(txt.length-1,Math.round(e.charIndex*ratio))};
+  return[u]}
 function ttsTest(){
   if(!('speechSynthesis' in window))return;ttsStop();
-  ttsUtts('Xin chào, mình là giọng đọc AI nữ tiếng Việt. Khi gặp câu tiếng Anh như Hello, how are you today? mình sẽ tự chuyển sang giọng Anh chuẩn, rồi đọc tiếp tiếng Việt thật mượt.',tts.gen).forEach(u=>speechSynthesis.speak(u))}
+  ttsUtts('Xin chào, mình là giọng đọc AI tiếng Việt. Mình sẽ đọc truyện cho bạn thật mượt mà và liền mạch, từ đầu đến cuối chương.',tts.gen).forEach(u=>speechSynthesis.speak(u))}
+/* xếp sẵn đoạn kế tiếp vào hàng đợi trình duyệt để các câu nối liền, không bị khựng */
+function ttsQueue(i,sk,my){
+  if(my!==tts.gen||!tts.on)return;
+  if(i>=tts.q.length){tts.queued=i;return}
+  const txt=tts.q[i].slice(sk||0),us=txt.trim()?ttsUtts(txt,my):[];
+  tts.queued=i;
+  if(!us.length){ttsQueue(i+1,0,my);return}
+  const u=us[0],base=tts.off[i]+(sk||0);
+  u.onstart=()=>{if(my!==tts.gen)return;tts.i=i;tts.cur=txt;tts.base=base;tts.bchar=null;tts.start=performance.now();
+    if(tts.queued===i)ttsQueue(i+1,0,my)};
+  u.onend=()=>{if(my!==tts.gen)return;tts.i=i+1;if(!tts.q.slice(i+1).some(x=>x.trim()))ttsDone();
+    else if(tts.queued===i)ttsQueue(i+1,0,my)};
+  u.onerror=e=>{if(my!==tts.gen||e.error==='interrupted'||e.error==='canceled')return;tts.i=i+1;if(tts.queued===i)ttsQueue(i+1,0,my);if(i+1>=tts.q.length)ttsDone()};
+  speechSynthesis.speak(u)}
+function ttsDone(){if(!tts.on)return;tts.on=false;tts.rest=0;tts.i=0;tts.skip=0;ttsUI();
+  if(tts.sleepEnd){tts.sleepEnd=false;return}
+  if(TTS.auto&&tts.next)tts.next()}
 function ttsSpeak(){
-  if(!tts.on)return;const my=tts.gen;
-  if(tts.i>=tts.q.length){tts.on=false;tts.rest=0;tts.i=0;tts.skip=0;ttsUI();
-    if(tts.sleepEnd){tts.sleepEnd=false;return}
-    if(TTS.auto&&tts.next)tts.next();return}
-  const sk=tts.skip||0,txt=tts.q[tts.i].slice(sk);tts.skip=0;
-  if(!txt.trim()){tts.i++;ttsSpeak();return}
-  const us=ttsUtts(txt,my);
-  if(!us.length){tts.i++;ttsSpeak();return}
-  tts.cur=txt;tts.base=tts.off[tts.i]+sk;tts.bchar=null;tts.start=performance.now();tts.dirty=sk>0;const t0=tts.start,rate=spd();
-  const lastU=us[us.length-1];
-  lastU.onend=()=>{if(my!==tts.gen)return;const el=(performance.now()-t0)/1000;
-    if(us.length===1&&!tts.dirty&&el>1&&txt.length>25){TTS.cps=.7*cps()+.3*(txt.length/el/rate);save('pinkstory_tts',TTS)}tts.i++;ttsSpeak()};
-  lastU.onerror=e=>{if(my!==tts.gen||e.error==='interrupted'||e.error==='canceled')return;tts.i++;ttsSpeak()};
-  us.forEach(u=>speechSynthesis.speak(u));
+  if(!tts.on)return;const my=tts.gen,sk=tts.skip||0;tts.skip=0;
+  tts.cur=tts.q[tts.i]||'';tts.base=tts.off[tts.i]+sk;tts.bchar=null;tts.start=performance.now();
+  try{speechSynthesis.resume()}catch{}
+  ttsQueue(tts.i,sk,my);
 }
 function ttsStop(ui=true){tts.gen++;tts.on=false;tts.paused=false;tts.rest=0;tts.drag=false;try{speechSynthesis.cancel()}catch{}if(ui)ttsUI()}
 function ttsStart(off){
@@ -1073,8 +1085,12 @@ function playerHTML(){
    <div class="ri">
     ${mk?`<button class="sq mk ${BM[R.id]?'on':''}" onclick="ttsMark()" title="${L('Đánh dấu vị trí đang nghe','Bookmark this spot')}">${IC.flag}</button>`:''}
     <span class="pw"><button class="sq" onclick="togglePop('pSleep')" title="${L('Hẹn giờ tắt','Sleep timer')}">${IC.clock}<small id="ttsSleep"></small></button><div class="pop" id="pSleep">${[[15,'15'],[30,'30'],[45,'45'],[60,'60']].map(([m,l])=>`<button class="opt" onclick="ttsSleep(${m})">${l} ${L('phút','min')}</button>`).join('')}<button class="opt" onclick="ttsSleep('end')">${L('Hết chương này','End of chapter')}</button><button class="opt" onclick="ttsSleep(0)">${L('Tắt hẹn giờ','Off')}</button></div></span>
-    <span class="pw"><button class="sq" onclick="togglePop('pVoice')" title="${L('Tuỳ chọn nghe','Listening options')}">${IC.music}</button><div class="pop" id="pVoice"><label class="chk" style="margin:0"><input type="checkbox" ${TTS.auto?'checked':''} onchange="TTS.auto=this.checked;save('pinkstory_tts',TTS)">${L('Tự sang chương sau','Auto-play next')}</label><label class="chk" style="margin:10px 0 0"><input type="checkbox" ${TTS.multi!==false?'checked':''} onchange="TTS.multi=this.checked;save('pinkstory_tts',TTS);if(tts.on&&!tts.paused)ttsStart(ttsPos())">${L('Tự nhận diện &amp; đọc tiếng Anh','Auto-detect &amp; read English')}</label>
-      <label style="margin:10px 0 4px;font-size:13px">${L('Giọng tiếng Anh','English voice')}</label><select aria-label="${L('Giọng tiếng Anh','English voice')}" onchange="setVoiceEn(this.value)"><option value="">${L('Tự động · giọng nữ Anh','Auto · English female')}</option>${ven.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===TTS.voiceEn?'selected':''}>${(enScore(v)>=50?'♀ ':'')+esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>
+    <span class="pw"><button class="sq" onclick="togglePop('pVoice')" title="${L('Tuỳ chọn nghe','Listening options')}">${IC.music}</button><div class="pop" id="pVoice"><label style="margin:0 0 4px;font-size:13px">${L('Giọng tiếng Việt','Vietnamese voice')} (${vvi.length})</label><select aria-label="${L('Giọng tiếng Việt','Vietnamese voice')}" onchange="setVoice(this.value)"><option value="">${L('Tự động · giọng nữ Việt','Auto · Vietnamese female')}</option>${vvi.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===TTS.voice?'selected':''}>${vlab(v)}</option>`).join('')}</select>
+      <label style="margin:0 0 2px;font-size:13px">${L('Tông giọng','Pitch')}: <b>${TTS.pitch>0?TTS.pitch:L('tự động','auto')}</b></label><input type="range" min="0.8" max="1.6" step="0.05" value="${TTS.pitch>0?TTS.pitch:1}" onchange="setPitch(this.value)">
+      <div style="display:flex;gap:6px;margin-bottom:12px"><button class="ghost sm" style="flex:1" onclick="setPitch(1.35)">♀ ${L('Nâng thành giọng nữ','Make it female')}</button><button class="ghost sm" onclick="setPitch(0)">${L('Tự động','Auto')}</button></div>
+      <label style="margin:0 0 4px;font-size:13px">${L('Từ đọc sai (mỗi dòng: Chữ=cách đọc)','Fix pronunciation (one per line: Word=Reading)')}</label><textarea style="min-height:60px;font-size:13px;margin-bottom:10px" rows="3" placeholder="Luna=Lu na" onchange="setDict(this.value)">${esc(TTS.dict||'')}</textarea>
+      <label class="chk" style="margin:0"><input type="checkbox" ${TTS.auto?'checked':''} onchange="TTS.auto=this.checked;save('pinkstory_tts',TTS)">${L('Tự sang chương sau','Auto-play next')}</label>
+      <p class="mu" style="margin:10px 0;font-size:13px">${L('Luôn đọc bằng giọng tiếng Việt, không lẫn giọng Anh.','Always reads with the Vietnamese voice.')}</p>
       <button class="ghost sm" style="width:100%" onclick="ttsTest()">▶ ${L('Nghe thử giọng','Test voices')}</button>
       <p class="mu" style="margin:8px 0 0;font-size:13px">${L('Đổi giọng tiếng Việt ở nút “chìa khoá” phía trên.','Change the Vietnamese voice with the key button above.')}</p>${vs.length&&!vi.length?`<p class="mu" style="margin:8px 0 0;font-size:13px">${L('Máy chưa có giọng tiếng Việt — hãy cài thêm trong cài đặt giọng nói của thiết bị.','No Vietnamese voice found — install one in your device settings.')}</p>`:vs.length&&!hasFem?`<p class="mu" style="margin:8px 0 0;font-size:13px">${L('Máy chưa có giọng nữ tiếng Việt — app đang nâng tông để gần giọng nữ. Dùng Edge/Chrome hoặc cài giọng “HoaiMy”/“Linh” để chuẩn hơn.','No Vietnamese female voice found — pitch is raised slightly. Use Edge/Chrome or install “HoaiMy”/“Linh” for a better voice.')}</p>`:''}</div></span>
     <span class="pw"><button class="sq" onclick="togglePop('pSpeed')" title="${L('Tốc độ đọc','Speed')}"><span class="rlab">${sp}</span></button><div class="pop" id="pSpeed"><label>${L('Tốc độ đọc','Speed')}: <b class="rlab">${sp}</b></label><input type="range" class="rsl" min="0.5" max="2" step="0.05" value="${spd()}" oninput="ttsRate(this.value)"><div class="presets">${[.5,.75,1,1.25,1.5,1.75,2].map(x=>`<button class="sq" style="height:36px;min-width:52px" onclick="ttsRate(${x})">${x}x</button>`).join('')}</div></div></span>
